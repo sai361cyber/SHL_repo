@@ -1,0 +1,24 @@
+[PASS] split sizes 54/14  train=54 val=14
+[PASS] split is disjoint  
+[PASS] split is deterministic for a fixed seed  
+     val label counts: {1.0: 1, 1.5: 1, 2.0: 2, 2.5: 2, 3.0: 5, 4.0: 1, 4.5: 1, 5.0: 1}
+[PASS] measured SNR within [15, 30] dB  min=15.29 max=29.29 over 36 draws
+[PASS] measured SNR matches drawn SNR  max |err|=0.019 dB
+[PASS] gain within [-6, 6] dB  min=-5.86 max=5.58
+[PASS] added noise is Gaussian (kurtosis ~3)  kurtosis=3.013
+[PASS] val items equal the raw decoded audio (no aug), any epoch  
+[PASS] truncation to max_audio_sec  len=480000
+[PASS] both workers were used  workers=[0, 1]
+[PASS] no two samples share a (gain, snr) draw  12 unique / 12
+[PASS] worker 0 and worker 1 draw sets are disjoint  |w0|=8 |w1|=4
+[PASS] same seed, 2 workers: identical batches (order, ids, draws, audio)  
+[PASS] different seed: different batches  
+[PASS] num_workers=0 gives the same run as num_workers=2  
+[PASS] every sample gets a new draw in epoch 1  
+[PASS] (info) z-norm maps a +6 dB clip back onto the clean clip -> gain cancelled  max |znorm(g*x) - znorm(x)| = 2.86e-06
+[PASS] truncate_words keeps ceil(n * 30/60) words  
+[PASS] truncate_words leaves short clips alone  
+     audio_80: 109 words -> 75 kept
+
+0 failed
+

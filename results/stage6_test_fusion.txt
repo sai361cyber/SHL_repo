@@ -1,0 +1,21 @@
+     frame_lens=[149, 299, 499] text_lens=[7, 25, 65] scores=[2.7386, 2.7208, 2.7156]
+[PASS] gates shape (B, 3 sources, d)  (3, 3, 256)
+[PASS] gates sum to 1 over the 3 sources for every (sample, dimension)  max |sum-1|=1.2e-07 over 768 (sample, dim) pairs
+[PASS] gates are in [0, 1]  
+[PASS] gates still sum to 1 with inputs x100 (saturated)  max |sum-1|=1.2e-07
+[PASS] fused == sum_k g_k * v_k  
+[PASS] gates differ per dimension (not one scalar per source)  std over dims of gate[0, audio]=0.475
+[PASS] c unchanged when 700 garbage frames are appended and masked  rel diff=1.6e-07
+[PASS] (control) same garbage WITHOUT the audio key_padding_mask changes c  rel diff=1.01
+[PASS] (control) even ZERO padding without the mask changes c (zeros still get softmax weight)  rel diff=0.57
+     per clip (c rel diff, |score diff|)=[('2.0e-07', '0.0e+00'), ('1.7e-07', '0.0e+00'), ('7.6e-08', '0.0e+00')]
+[PASS] c and score: alone == in padded batch  
+[PASS] (control) batch WITHOUT the audio key_padding_mask changes c / score of the padded clips  c rel diff=0.40, |score diff|=9.4e-03
+     z -> score: -1e+09->1.0000041, -10000->1.0000041, -100->1.0000041, -88->1.0000041, -20->1.0000041, -17->1.0000042, -16->1.0000044, -10->1.0001856, 0->3.0000000, 10->4.9998140, 15->4.9999943, 16->4.9999952, 17->4.9999962, 20->4.9999962, 100->4.9999962, 10000->4.9999962, 1e+09->4.9999962, inf->4.9999962, -inf->1.0000041
+[PASS] closed range: 1 <= score <= 5 for every z (incl. +-inf)  
+[PASS] no NaN for any z  
+     float32: strictly inside (1, 5) only for z in [-120.00, 120.00]
+[PASS] strictly inside (1, 5) for every tested z  0 of 19 hit exactly 1 or 5
+[PASS] head on fused inputs x1000 stays in [1, 5]  min=1.0000 max=5.0000
+[PASS] init: head starts at the train mean 2.8 on a zero input  score(0)=2.7895 (train-mode 2.7877)
+0 failed

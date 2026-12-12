@@ -1,0 +1,15 @@
+     frame_lens=[149, 299, 499] text_lens=[7, 25, 65]
+[PASS] encoders stay in eval() after .train()  
+[PASS] all encoder params have requires_grad=False  410 tensors, 203,853,952 params
+[PASS] all encoder params have .grad None after backward  
+[PASS] every trainable stream param got a nonzero grad  missing=[]
+     frozen=203,853,952 trainable(streams)=1,348,891
+[PASS] audio layer weights: 13 scalars, sum to 1, non-negative, moved from uniform  sum=1.00000000 min=0.0000 max=1.0000
+[PASS] text layer weights: 13 scalars, sum to 1, non-negative, moved from uniform  sum=1.00000000 min=0.0000 max=1.0000
+[PASS] 13 audio layers (CNN out + 12 transformer) and 13 text layers (emb + 12)  
+[FAIL] alone == in padded batch for a, t, frame and token sequences (atol 1e-5)  max |diff| per clip=['6.8e-03', '5.4e-03', '2.0e-03']
+[PASS] padded positions of the sequences are exactly 0  
+[PASS] no NaN/inf in a, t  
+[PASS] (control) batched zero-padded wav2vec2 DOES change a for the 3 s clip  max |diff|=1.136
+[PASS] (control) GRU without packing DOES change the short transcript's tokens  max |diff|=1.000
+1 failed: ['alone == in padded batch for a, t, frame and token sequences (atol 1e-5)']

@@ -1,0 +1,30 @@
+param groups:
+  group seq/decay      lr=1.0e-04 weight_decay=0.01  tensors= 14 params=1,605,888
+  group seq/no_decay   lr=1.0e-04 weight_decay=0.0   tensors= 20 params=    6,657
+  group head/decay     lr=1.0e-03 weight_decay=0.01  tensors=  3 params=  622,720
+  group head/no_decay  lr=1.0e-03 weight_decay=0.0   tensors=  5 params=      923
+  seq/decay: audio.proj.weight, audio.encoder.self_attn.in_proj_weight, audio.encoder.self_attn.out_proj.weight, audio.encoder.linear1.weight, audio.encoder.linear2.weight, audio.pool.score.weight, text.proj.weight, text.gru.weight_ih_l0, text.gru.weight_hh_l0, text.gru.weight_ih_l0_reverse, text.gru.weight_hh_l0_reverse, text.out.weight, cross.attn.in_proj_weight, cross.attn.out_proj.weight
+  seq/no_decay: audio.proj.bias, audio.encoder.self_attn.in_proj_bias, audio.encoder.self_attn.out_proj.bias, audio.encoder.linear1.bias, audio.encoder.linear2.bias, audio.encoder.norm1.weight, audio.encoder.norm1.bias, audio.encoder.norm2.weight, audio.encoder.norm2.bias, audio.pool.score.bias, text.proj.bias, text.gru.bias_ih_l0, text.gru.bias_hh_l0, text.gru.bias_ih_l0_reverse, text.gru.bias_hh_l0_reverse, text.out.bias, cross.attn.in_proj_bias, cross.attn.out_proj.bias, cross.norm.weight, cross.norm.bias
+  head/decay: fusion.gate.weight, head.mlp.0.weight, head.mlp.3.weight
+  head/no_decay: audio.layer_sum.layer_logits, text.layer_sum.layer_logits, fusion.gate.bias, head.mlp.0.bias, head.mlp.3.bias
+[PASS] exactly 4 groups  
+[PASS] every trainable param in exactly one group  in groups=42 trainable=42
+[PASS] no frozen encoder param in any group  
+[PASS] all 20 biases have no decay  []
+[PASS] all 6 LayerNorm params have no decay (found by module type)  missing=[] of ['audio.encoder.norm1.weight', 'audio.encoder.norm1.bias', 'audio.encoder.norm2.weight', 'audio.encoder.norm2.bias', 'cross.norm.weight', 'cross.norm.bias']
+[PASS] both layer-weight scalar vectors have no decay and the head LR  
+[PASS] decay groups hold only matrices (dim >= 2)  
+[PASS] lr / wd per group  
+[PASS] seq LR covers projections, Transformer layer, GRU, cross-attention  
+[PASS] head LR covers layer scalars, gate, MLP head  
+     total=70 warmup=7  lr_seq by step: 1.4e-05 2.9e-05 4.3e-05 5.7e-05 7.1e-05 8.6e-05 1.0e-04 1.0e-04 1.0e-04 ... 5.4e-07 2.4e-07 6.0e-08
+[PASS] warmup is 10% (7 steps), first step uses lr/7 (not 0)  
+[PASS] peak lr reached at step 7  
+[PASS] strictly increasing during warmup, non-increasing after  
+[PASS] cosine ends near 0 but every step has lr > 0  last=6.02e-08
+[PASS] head groups follow the same multiplier  
+[PASS] loss = 0.5*L1 + 0.5*MSE  L1=1.0000 MSE=1.6667 total=1.3333
+     lr_head=1e-03: after 70 steps max logit move=0.036, favoured layer weight=0.0822 (uniform=0.0769)
+     lr_head=3e-03: after 70 steps max logit move=0.109, favoured layer weight=0.0939 (uniform=0.0769)
+     lr_head=1e-02: after 70 steps max logit move=0.378, favoured layer weight=0.1508 (uniform=0.0769)
+0 failed

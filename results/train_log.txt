@@ -1,0 +1,82 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+args: {"data_dir": "/Users/saisaran/Desktop/SHL_assess/dataset", "transcripts": "/Users/saisaran/Desktop/SHL_repo/data/transcripts.csv", "max_audio_sec": 30.0, "truncate_text": 1, "znorm": 0, "val_frac": 0.2, "batch_size": 4, "num_workers": 2, "seed": 42, "d": 256, "w2v": "facebook/wav2vec2-base", "bert": "bert-base-uncased", "dropout": 0.1, "epochs": 5, "l1_weight": 0.5, "mse_weight": 0.5, "lr_seq": 0.0001, "lr_head": 0.001, "weight_decay": 0.01, "warmup_frac": 0.1, "grad_clip": 1.0, "max_train_batches": 0, "out_dir": "/Users/saisaran/Desktop/SHL_repo/checkpoints"}
+split: train=54 val=14 | train mean=2.796 | val labels={1.5: 1, 2.0: 2, 2.5: 2, 3.0: 4, 3.5: 2, 4.0: 1, 4.5: 1, 5.0: 1}
+Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 35155.25it/s]
+[transformers] [1mWav2Vec2Model LOAD REPORT[0m from: facebook/wav2vec2-base
+Key                          | Status     |  | 
+-----------------------------+------------+--+-
+quantizer.codevectors        | UNEXPECTED |  | 
+project_hid.weight           | UNEXPECTED |  | 
+project_hid.bias             | UNEXPECTED |  | 
+project_q.bias               | UNEXPECTED |  | 
+quantizer.weight_proj.bias   | UNEXPECTED |  | 
+quantizer.weight_proj.weight | UNEXPECTED |  | 
+project_q.weight             | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4800.63it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+parameters: frozen=203,853,952 trainable=2,236,188
+optimizer param groups:
+  group seq/decay      lr=1.0e-04 weight_decay=0.01  tensors= 14 params=1,605,888
+  group seq/no_decay   lr=1.0e-04 weight_decay=0.0   tensors= 20 params=    6,657
+  group head/decay     lr=1.0e-03 weight_decay=0.01  tensors=  3 params=  622,720
+  group head/no_decay  lr=1.0e-03 weight_decay=0.0   tensors=  5 params=      923
+schedule: 70 optimizer steps (14/epoch), warmup 7, cosine after
+baseline (predict train mean): val RMSE=0.9816, Pearson undefined
+  epoch 1 step 1/14 total=0.0537 L1=0.0965 MSE=0.0109 grad_norm=3.077 lr_seq=1.43e-05 lr_head=1.43e-04
+  epoch 1 step 2/14 total=0.3549 L1=0.3959 MSE=0.3138 grad_norm=2.018 lr_seq=2.86e-05 lr_head=2.86e-04
+  epoch 1 step 3/14 total=1.2466 L1=1.0022 MSE=1.4911 grad_norm=2.263 lr_seq=4.29e-05 lr_head=4.29e-04
+  epoch 1 step 4/14 total=0.1880 L1=0.2537 MSE=0.1224 grad_norm=0.920 lr_seq=5.71e-05 lr_head=5.71e-04
+  epoch 1 step 5/14 total=0.4688 L1=0.4936 MSE=0.4441 grad_norm=3.134 lr_seq=7.14e-05 lr_head=7.14e-04
+  epoch 1 step 6/14 total=0.2325 L1=0.2821 MSE=0.1830 grad_norm=1.408 lr_seq=8.57e-05 lr_head=8.57e-04
+  epoch 1 step 7/14 total=0.5523 L1=0.6104 MSE=0.4943 grad_norm=1.380 lr_seq=1.00e-04 lr_head=1.00e-03
+  epoch 1 step 8/14 total=1.7690 L1=1.2929 MSE=2.2452 grad_norm=4.171 lr_seq=9.99e-05 lr_head=9.99e-04
+  epoch 1 step 9/14 total=0.7042 L1=0.6397 MSE=0.7687 grad_norm=2.218 lr_seq=9.98e-05 lr_head=9.98e-04
+  epoch 1 step 10/14 total=0.6454 L1=0.7091 MSE=0.5818 grad_norm=1.957 lr_seq=9.95e-05 lr_head=9.95e-04
+  epoch 1 step 11/14 total=0.7161 L1=0.7567 MSE=0.6755 grad_norm=3.762 lr_seq=9.90e-05 lr_head=9.90e-04
+  epoch 1 step 12/14 total=0.5588 L1=0.6481 MSE=0.4695 grad_norm=9.011 lr_seq=9.85e-05 lr_head=9.85e-04
+  epoch 1 step 13/14 total=0.4698 L1=0.5391 MSE=0.4006 grad_norm=3.237 lr_seq=9.78e-05 lr_head=9.78e-04
+  epoch 1 step 14/14 total=0.3432 L1=0.4016 MSE=0.2849 grad_norm=8.574 lr_seq=9.71e-05 lr_head=9.71e-04
+epoch 1/5 | train L1=0.5867 MSE=0.6180 total=0.6024 | grad_norm mean=3.367 max=9.011 (pre-clip) | val L1=0.7325 MSE=0.9044 | val Pearson=0.1726 RMSE=0.9510 | pred range [2.55, 3.16] | 157s
+  saved last.pt and best.pt (val RMSE 0.9510)
+  epoch 2 step 1/14 total=0.4991 L1=0.4885 MSE=0.5098 grad_norm=5.310 lr_seq=9.62e-05 lr_head=9.62e-04
+  epoch 2 step 2/14 total=0.2416 L1=0.3333 MSE=0.1499 grad_norm=4.259 lr_seq=9.52e-05 lr_head=9.52e-04
+  epoch 2 step 3/14 total=0.2873 L1=0.3882 MSE=0.1864 grad_norm=1.625 lr_seq=9.41e-05 lr_head=9.41e-04
+  epoch 2 step 4/14 total=0.2292 L1=0.3090 MSE=0.1493 grad_norm=4.798 lr_seq=9.29e-05 lr_head=9.29e-04
+  epoch 2 step 5/14 total=1.1424 L1=1.0012 MSE=1.2836 grad_norm=3.711 lr_seq=9.16e-05 lr_head=9.16e-04
+  epoch 2 step 6/14 total=0.4514 L1=0.5401 MSE=0.3626 grad_norm=2.330 lr_seq=9.02e-05 lr_head=9.02e-04
+  epoch 2 step 7/14 total=0.2404 L1=0.3404 MSE=0.1404 grad_norm=5.420 lr_seq=8.87e-05 lr_head=8.87e-04
+  epoch 2 step 8/14 total=0.4867 L1=0.5651 MSE=0.4082 grad_norm=13.815 lr_seq=8.70e-05 lr_head=8.70e-04
+  epoch 2 step 9/14 total=0.5032 L1=0.5680 MSE=0.4385 grad_norm=12.962 lr_seq=8.54e-05 lr_head=8.54e-04
+  epoch 2 step 10/14 total=0.5737 L1=0.6068 MSE=0.5407 grad_norm=9.610 lr_seq=8.36e-05 lr_head=8.36e-04
+  epoch 2 step 11/14 total=0.3653 L1=0.3954 MSE=0.3353 grad_norm=4.192 lr_seq=8.17e-05 lr_head=8.17e-04
+  epoch 2 step 12/14 total=0.8840 L1=0.6167 MSE=1.1514 grad_norm=6.920 lr_seq=7.98e-05 lr_head=7.98e-04
+  epoch 2 step 13/14 total=0.2038 L1=0.2824 MSE=0.1251 grad_norm=3.173 lr_seq=7.78e-05 lr_head=7.78e-04
+  epoch 2 step 14/14 total=0.8150 L1=0.7036 MSE=0.9265 grad_norm=7.638 lr_seq=7.57e-05 lr_head=7.57e-04
+epoch 2/5 | train L1=0.5027 MSE=0.4625 total=0.4826 | grad_norm mean=6.126 max=13.815 (pre-clip) | val L1=0.8274 MSE=1.1351 | val Pearson=0.2279 RMSE=1.0654 | pred range [2.26, 2.90] | 199s
+  saved last.pt
+  epoch 3 step 1/14 total=0.2022 L1=0.2898 MSE=0.1146 grad_norm=6.367 lr_seq=7.36e-05 lr_head=7.36e-04
+  epoch 3 step 2/14 total=0.7504 L1=0.6957 MSE=0.8051 grad_norm=18.248 lr_seq=7.14e-05 lr_head=7.14e-04
+  epoch 3 step 3/14 total=0.4274 L1=0.5392 MSE=0.3156 grad_norm=6.327 lr_seq=6.91e-05 lr_head=6.91e-04
+  epoch 3 step 4/14 total=0.0985 L1=0.1615 MSE=0.0354 grad_norm=1.672 lr_seq=6.68e-05 lr_head=6.68e-04
+  epoch 3 step 5/14 total=0.1195 L1=0.1854 MSE=0.0536 grad_norm=3.078 lr_seq=6.45e-05 lr_head=6.45e-04
+  epoch 3 step 6/14 total=0.5344 L1=0.5689 MSE=0.5000 grad_norm=4.494 lr_seq=6.21e-05 lr_head=6.21e-04
+  epoch 3 step 7/14 total=0.1850 L1=0.2531 MSE=0.1169 grad_norm=12.112 lr_seq=5.98e-05 lr_head=5.98e-04
+  epoch 3 step 8/14 total=0.6553 L1=0.7292 MSE=0.5814 grad_norm=19.660 lr_seq=5.73e-05 lr_head=5.73e-04
+  epoch 3 step 9/14 total=0.8004 L1=0.8290 MSE=0.7719 grad_norm=22.566 lr_seq=5.49e-05 lr_head=5.49e-04
+  epoch 3 step 10/14 total=0.6440 L1=0.5982 MSE=0.6898 grad_norm=4.507 lr_seq=5.25e-05 lr_head=5.25e-04
+  epoch 3 step 11/14 total=0.4894 L1=0.5192 MSE=0.4596 grad_norm=6.750 lr_seq=5.00e-05 lr_head=5.00e-04

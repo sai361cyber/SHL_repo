@@ -1,0 +1,20 @@
+args: {"data_dir": "/Users/saisaran/Desktop/SHL_assess/dataset", "transcripts": "/Users/saisaran/Desktop/SHL_repo/data/transcripts.csv", "max_audio_sec": 30.0, "truncate_text": 1, "znorm": 0, "val_frac": 0.2, "batch_size": 4, "num_workers": 2, "seed": 42, "d": 256, "w2v": "facebook/wav2vec2-base", "bert": "bert-base-uncased", "dropout": 0.1, "epochs": 2, "l1_weight": 0.5, "mse_weight": 0.5, "lr_seq": 0.0001, "lr_head": 0.001, "weight_decay": 0.01, "warmup_frac": 0.1, "grad_clip": 1.0, "max_train_batches": 2, "out_dir": "/private/tmp/claude-501/s/395859331973/scratchpad/ck_smoke"}
+split: train=54 val=14 | train mean=2.796 | val labels={1.5: 1, 2.0: 2, 2.5: 2, 3.0: 4, 3.5: 2, 4.0: 1, 4.5: 1, 5.0: 1}
+parameters: frozen=203,853,952 trainable=2,236,188
+optimizer param groups:
+  group seq/decay      lr=1.0e-04 weight_decay=0.01  tensors= 14 params=1,605,888
+  group seq/no_decay   lr=1.0e-04 weight_decay=0.0   tensors= 20 params=    6,657
+  group head/decay     lr=1.0e-03 weight_decay=0.01  tensors=  3 params=  622,720
+  group head/no_decay  lr=1.0e-03 weight_decay=0.0   tensors=  5 params=      923
+schedule: 4 optimizer steps (2/epoch), warmup 1, cosine after
+baseline (predict train mean): val RMSE=0.9816, Pearson undefined
+  epoch 1 step 1/2 total=0.0537 L1=0.0965 MSE=0.0109 grad_norm=3.077 lr_seq=8.54e-05 lr_head=8.54e-04
+  epoch 1 step 2/2 total=0.9146 L1=0.8800 MSE=0.9492 grad_norm=7.241 lr_seq=5.00e-05 lr_head=5.00e-04
+epoch 1/2 | train L1=0.4882 MSE=0.4801 total=0.4841 | grad_norm mean=5.159 max=7.241 (pre-clip) | val L1=0.8024 MSE=1.0151 | val Pearson=-0.2479 RMSE=1.0075 | pred range [3.19, 3.57] | 95s
+  saved last.pt and best.pt (val RMSE 1.0075)
+  epoch 2 step 1/2 total=1.6700 L1=1.3810 MSE=1.9591 grad_norm=4.880 lr_seq=1.46e-05 lr_head=1.46e-04
+  epoch 2 step 2/2 total=0.2819 L1=0.3675 MSE=0.1962 grad_norm=2.688 lr_seq=0.00e+00 lr_head=0.00e+00
+epoch 2/2 | train L1=0.8743 MSE=1.0776 total=0.9759 | grad_norm mean=3.784 max=4.880 (pre-clip) | val L1=0.7640 MSE=0.9510 | val Pearson=-0.2282 RMSE=0.9752 | pred range [3.06, 3.37] | 79s
+  saved last.pt and best.pt (val RMSE 0.9752)
+audio layer weights: 0.0768 0.0770 0.0770 0.0769 0.0770 0.0770 0.0770 0.0770 0.0770 0.0770 0.0768 0.0767 0.0767
+text layer weights: 0.0768 0.0768 0.0768 0.0768 0.0768 0.0770 0.0771 0.0771 0.0771 0.0770 0.0770 0.0770 0.0768

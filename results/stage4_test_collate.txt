@@ -1,0 +1,41 @@
+[transformers] [1mWav2Vec2Model LOAD REPORT[0m from: facebook/wav2vec2-base
+Key                          | Status     |  | 
+-----------------------------+------------+--+-
+quantizer.weight_proj.weight | UNEXPECTED |  | 
+quantizer.weight_proj.bias   | UNEXPECTED |  | 
+quantizer.codevectors        | UNEXPECTED |  | 
+project_hid.weight           | UNEXPECTED |  | 
+project_hid.bias             | UNEXPECTED |  | 
+project_q.bias               | UNEXPECTED |  | 
+project_q.weight             | UNEXPECTED |  | 
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[PASS] config conv kernels/strides match the constants  kernel=[10, 3, 3, 3, 3, 2, 2] stride=[5, 2, 2, 2, 2, 2, 2]
+     L=   400  formula=    1  closed=    1  HF=    1  conv_out=    1  last_hidden=    1  all 13 layers=[1]
+     L=   401  formula=    1  closed=    1  HF=    1  conv_out=    1  last_hidden=    1  all 13 layers=[1]
+     L=   719  formula=    1  closed=    1  HF=    1  conv_out=    1  last_hidden=    1  all 13 layers=[1]
+     L=   720  formula=    2  closed=    2  HF=    2  conv_out=    2  last_hidden=    2  all 13 layers=[2]
+     L=   721  formula=    2  closed=    2  HF=    2  conv_out=    2  last_hidden=    2  all 13 layers=[2]
+     L= 16000  formula=   49  closed=   49  HF=   49  conv_out=   49  last_hidden=   49  all 13 layers=[49]
+     L= 16001  formula=   49  closed=   49  HF=   49  conv_out=   49  last_hidden=   49  all 13 layers=[49]
+     L=160007  formula=  499  closed=  499  HF=  499  conv_out=  499  last_hidden=  499  all 13 layers=[499]
+     L=380480  formula= 1188  closed= 1188  HF= 1188  conv_out= 1188  last_hidden= 1188  all 13 layers=[1188]
+     L=480000  formula= 1499  closed= 1499  HF= 1499  conv_out= 1499  last_hidden= 1499  all 13 layers=[1499]
+[PASS] formula == closed form == HF helper == real conv output == every hidden layer length  
+[PASS] closed form floor((L-400)/320)+1 equals layer-by-layer formula for every L in [400, 200000]  
+     wav (3, 480000) wav_lens=[160000, 380480, 480000] frame_lens=[499, 1188, 1499]
+     input_ids (3, 92) text_lens=[8, 92, 65]
+[PASS] wav_lens are the true sample counts  
+[PASS] padding region of wav is exactly zero  
+[PASS] real region of wav is untouched  
+[PASS] frame_lens [499, 1188, 1499]  [499, 1188, 1499]
+[PASS] audio_pad_mask shape (B, max frames)  (3, 1499)
+[PASS] audio_pad_mask: False on real frames, True on padding (key_padding_mask convention)  
+[PASS] real-frame count per row == frame_lens  
+[PASS] model output length on the padded batch == mask width  T=1499
+[PASS] text_pad_mask is the inverse of HF attention_mask  
+[PASS] text padding positions hold the [PAD] id  
+[PASS] every row starts with [CLS] and its last real token is [SEP]  
+[PASS] row 0 (5 words) is padded  text_lens=[8, 92, 65]
+[PASS] lengths_to_pad_mask edge case: full-length row has no padding  
+0 failed
